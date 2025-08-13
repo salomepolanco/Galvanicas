@@ -11,6 +11,14 @@
         margin: 20px;
         text-align: center;
       }
+      .header {
+        margin-bottom: 20px;
+      }
+      .header p {
+        margin: 5px 0;
+        font-size: 16px;
+        color: #2c3e50;
+      }
       h1 {
         color: #2c3e50;
       }
@@ -20,7 +28,7 @@
         align-items: flex-start;
         position: relative;
         margin-top: 20px;
-        width: 800px;
+        width: 860px;
         margin-left: auto;
         margin-right: auto;
       }
@@ -31,7 +39,7 @@
         border-radius: 10px;
         background: linear-gradient(to bottom, #ecf0f1 0%, #bdc3c7 100%);
         position: relative;
-        margin: 0 50px;
+        margin: 0 80px;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
       }
       .solution {
@@ -61,7 +69,7 @@
         background-color: #e67e22;
       }
       .salt-bridge {
-        width: 250px;
+        width: 310px;
         height: 20px;
         background: linear-gradient(to right, #95a5a6, #ecf0f1);
         position: absolute;
@@ -73,7 +81,7 @@
         z-index: 0;
       }
       .wire {
-        width: 320px;
+        width: 380px;
         height: 4px;
         background-color: #2c3e50;
         position: absolute;
@@ -88,7 +96,7 @@
         background-color: #34495e;
         color: #fff;
         position: absolute;
-        top: 40px; /* Sobre la línea azul superior delgada (cable) */
+        top: 10px;
         left: 50%;
         transform: translateX(-50%);
         text-align: center;
@@ -113,29 +121,29 @@
       }
       .cation {
         background-color: #3498db;
-        left: 250px; /* Límite izquierdo del puente salino */
+        left: 280px;
         animation-name: move-cation;
       }
       .anion {
         background-color: #e74c3c;
-        left: 550px; /* Límite derecho del puente salino */
+        left: 580px;
         animation-name: move-anion;
       }
       @keyframes move-cation {
         0% {
-          left: 250px;
-        } /* Inicio en el borde izquierdo del puente salino */
+          left: 280px;
+        }
         100% {
-          left: 550px;
-        } /* Fin en el borde derecho del puente salino */
+          left: 580px;
+        }
       }
       @keyframes move-anion {
         0% {
-          left: 550px;
-        } /* Inicio en el borde derecho del puente salino */
+          left: 580px;
+        }
         100% {
-          left: 250px;
-        } /* Fin en el borde izquierdo del puente salino */
+          left: 280px;
+        }
       }
       .electron {
         width: 6px;
@@ -144,16 +152,16 @@
         border-radius: 50%;
         position: absolute;
         top: 18px;
-        left: 240px; /* Límite izquierdo del cable */
+        left: 270px;
         animation: move-electron 2s infinite linear;
       }
       @keyframes move-electron {
         0% {
-          left: 240px;
-        } /* Inicio en el borde izquierdo del cable */
+          left: 270px;
+        }
         100% {
-          left: 560px;
-        } /* Fin en el borde derecho del cable */
+          left: 590px;
+        }
       }
       .controls {
         margin: 20px 0;
@@ -177,10 +185,21 @@
       }
       .reaction {
         position: absolute;
-        bottom: 5px;
-        left: 10px;
+        top: 205px; /* Justo debajo del vaso */
+        left: 50%;
+        transform: translateX(-50%);
         font-size: 14px;
         color: #2c3e50;
+        text-align: center;
+        width: 120px; /* Ancho igual al del beaker para centrar */
+      }
+      #anodo-reaction {
+        left: 50%; /* Centrado relativo al ánodo */
+        transform: translateX(calc(-50% - 160px)); /* Ajuste para alinear con el beaker izquierdo */
+      }
+      #catodo-reaction {
+        left: 50%; /* Centrado relativo al cátodo */
+        transform: translateX(calc(-50% + 160px)); /* Ajuste para alinear con el beaker derecho */
       }
       .explanation {
         margin: 20px auto;
@@ -195,27 +214,33 @@
     </style>
   </head>
   <body>
+    <div class="header">
+      <p>Universidad de las Fuerzas Armadas ESPE</p>
+      <p>Físico Química — Ing. Raquel Zúñiga</p>
+      <p>Integrantes: Polanco Itaty, Guanopatín Elizabeth, Benavides Carlos, Gusqui Gabriel</p>
+      <p>Agosto 2025</p>
+    </div>
     <h1>Simulador de Celda Galvánica</h1>
     <div class="controls">
       <label for="anodo">Ánodo (Izquierdo):</label>
       <select id="anodo">
-        <option value="Zn|Zn → Zn²⁺ + 2e⁻|-0.76|#bdc3c7">
-          Zn → Zn²⁺ + 2e⁻
-        </option>
-        <option value="Fe|Fe → Fe²⁺ + 2e⁻|-0.44|#d5d8dc">
-          Fe → Fe²⁺ + 2e⁻
-        </option>
-        <option value="Mg|Mg → Mg²⁺ + 2e⁻|-2.37|#e5e7e9">
-          Mg → Mg²⁺ + 2e⁻
-        </option>
+        <option value="Zn|Zn → Zn²⁺ + 2e⁻|-0.76|#bdc3c7">Zn → Zn²⁺ + 2e⁻</option>
+        <option value="Fe|Fe → Fe²⁺ + 2e⁻|-0.44|#d5d8dc">Fe → Fe²⁺ + 2e⁻</option>
+        <option value="Mg|Mg → Mg²⁺ + 2e⁻|-2.37|#e5e7e9">Mg → Mg²⁺ + 2e⁻</option>
+        <option value="Al|Al → Al³⁺ + 3e⁻|-1.66|#d3d3d3">Al → Al³⁺ + 3e⁻</option>
+        <option value="Ni|Ni → Ni²⁺ + 2e⁻|-0.25|#c0c0c0">Ni → Ni²⁺ + 2e⁻</option>
+        <option value="Cd|Cd → Cd²⁺ + 2e⁻|-0.40|#a9a9a9">Cd → Cd²⁺ + 2e⁻</option>
+        <option value="Ag|Ag → Ag⁺ + e⁻|-0.80|#d3d3d3">Ag → Ag⁺ + e⁻</option>
       </select>
       <label for="catodo">Cátodo (Derecho):</label>
       <select id="catodo">
         <option value="Cu|Cu²⁺ + 2e⁻ → Cu|0.34|#3498db">Cu²⁺ + 2e⁻ → Cu</option>
         <option value="Ag|Ag⁺ + e⁻ → Ag|0.80|#ecf0f1">Ag⁺ + e⁻ → Ag</option>
-        <option value="Pb|Pb²⁺ + 2e⁻ → Pb|-0.13|#95a5a6">
-          Pb²⁺ + 2e⁻ → Pb
-        </option>
+        <option value="Pb|Pb²⁺ + 2e⁻ → Pb|-0.13|#95a5a6">Pb²⁺ + 2e⁻ → Pb</option>
+        <option value="Fe|Fe²⁺ + 2e⁻ → Fe|-0.44|#d5d8dc">Fe²⁺ + 2e⁻ → Fe</option>
+        <option value="Zn|Zn²⁺ + 2e⁻ → Zn|-0.76|#bdc3c7">Zn²⁺ + 2e⁻ → Zn</option>
+        <option value="Mg|Mg²⁺ + 2e⁻ → Mg|-2.37|#e5e7e9">Mg²⁺ + 2e⁻ → Mg</option>
+        <option value="H₂|2H⁺ + 2e⁻ → H₂|0.00|#ffffff">2H⁺ + 2e⁻ → H₂</option>
       </select>
       <button onclick="updateCell()">Actualizar Celda</button>
     </div>
@@ -223,19 +248,19 @@
       <div class="beaker" id="anodo-beaker">
         <div class="solution" id="anodo-solution"></div>
         <div class="electrode anode-electrode"></div>
-        <p class="reaction" id="anodo-reaction"></p>
       </div>
       <div class="salt-bridge"></div>
       <div class="beaker" id="catodo-beaker">
         <div class="solution" id="catodo-solution"></div>
         <div class="electrode cathode-electrode"></div>
-        <p class="reaction" id="catodo-reaction"></p>
       </div>
       <div class="wire"></div>
       <div class="voltmeter" id="voltmeter">0.00 V</div>
       <div class="ion cation"></div>
       <div class="ion anion"></div>
       <div class="electron"></div>
+      <p class="reaction" id="anodo-reaction"></p>
+      <p class="reaction" id="catodo-reaction"></p>
     </div>
     <div class="explanation" id="explanation">
       <h2>Explicación</h2>
@@ -283,18 +308,32 @@
           globalReaction = "Zn + Cu²⁺ → Zn²⁺ + Cu";
         } else if (anodoElement === "Fe" && catodoElement === "Cu") {
           globalReaction = "Fe + Cu²⁺ → Fe²⁺ + Cu";
+        } else if (anodoElement === "Al" && catodoElement === "Cu") {
+          globalReaction = "2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu";
+        } else if (anodoElement === "Ni" && catodoElement === "Cu") {
+          globalReaction = "Ni + Cu²⁺ → Ni²⁺ + Cu";
+        } else if (anodoElement === "Cd" && catodoElement === "Cu") {
+          globalReaction = "Cd + Cu²⁺ → Cd²⁺ + Cu";
+        } else if (anodoElement === "Mg" && catodoElement === "Ag") {
+          globalReaction = "Mg + 2Ag⁺ → Mg²⁺ + 2Ag";
         } else if (anodoElement === "Zn" && catodoElement === "Ag") {
           globalReaction = "Zn + 2Ag⁺ → Zn²⁺ + 2Ag";
         } else if (anodoElement === "Fe" && catodoElement === "Ag") {
           globalReaction = "Fe + 2Ag⁺ → Fe²⁺ + 2Ag";
-        } else if (anodoElement === "Mg" && catodoElement === "Ag") {
-          globalReaction = "Mg + 2Ag⁺ → Mg²⁺ + 2Ag";
-        } else if (anodoElement === "Zn" && catodoElement === "Pb") {
-          globalReaction = "Zn + Pb²⁺ → Zn²⁺ + Pb";
-        } else if (anodoElement === "Fe" && catodoElement === "Pb") {
-          globalReaction = "Fe + Pb²⁺ → Fe²⁺ + Pb";
+        } else if (anodoElement === "Al" && catodoElement === "Ag") {
+          globalReaction = "Al + 3Ag⁺ → Al³⁺ + 3Ag";
         } else if (anodoElement === "Mg" && catodoElement === "Pb") {
           globalReaction = "Mg + Pb²⁺ → Mg²⁺ + Pb";
+        } else if (anodoElement === "Zn" && catodoElement === "Pb") {
+          globalReaction = "Zn + Pb²⁺ + 2e⁻ → Zn²⁺ + Pb";
+        } else if (anodoElement === "Fe" && catodoElement === "Pb") {
+          globalReaction = "Fe + Pb²⁺ → Fe²⁺ + Pb";
+        } else if (anodoElement === "Al" && catodoElement === "Pb") {
+          globalReaction = "2Al + 3Pb²⁺ → 2Al³⁺ + 3Pb";
+        } else if (anodoElement === "Zn" && catodoElement === "H₂") {
+          globalReaction = "Zn + 2H⁺ → Zn²⁺ + H₂";
+        } else if (anodoElement === "Mg" && catodoElement === "H₂") {
+          globalReaction = "Mg + 2H⁺ → Mg²⁺ + H₂";
         } else {
           globalReaction = "Reacción no balanceada automáticamente";
         }
